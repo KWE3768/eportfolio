@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolshare Project · Jiang Wu</title>
+<meta name="description" content="Toolshare: a campus tool-kit lending network designed in APSC 169 at UBC Okanagan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="name" href="index.html">Jiang Wu</a><a class="p" href="index.html">About Me</a><a class="p" href="project.html" aria-current="page">Toolshare Project</a><a class="p" href="reflection.html">Reflection</a></div></nav>
+
+<!-- ================= OVERVIEW ================= -->
+<header class="band dark"><div class="wrap">
+  <div class="kicker" style="color:var(--peach)">Project entry · APSC 169 Sustainable Engineering Design</div>
+  <h1 style="font-size:clamp(38px,6vw,68px);font-weight:800">Toolshare: borrow a tool kit, don't buy one</h1>
+  <p class="lead" style="color:#DCE6DF;margin-top:14px">A campus lending network for ready-made hand-tool kits at UBC Okanagan. Students reserve a kit online, pick it up, and return it within 3 days, so fewer tools are bought once and thrown away.</p>
+  <dl class="facts">
+    <div><dt>Course</dt><dd>APSC 169, UBC Okanagan</dd></div>
+    <div><dt>Timeline</dt><dd>Sep to Dec 2026</dd></div>
+    <div><dt>Team</dt><dd>L2E Team 8: Max He, Jiang Wu, Jiuya Ma, Peter Xing</dd></div>
+    <div><dt>My role</dt><dd>Project lead, schedule and system analysis, video animation</dd></div>
+    <div><dt>Tools I used</dt><dd>GanttProject, draw.io, HTML/JS, Python, ffmpeg</dd></div>
+  </dl>
+  <figure>
+    <video controls preload="metadata" playsinline poster="video/scene2.jpg" style="width:100%;max-width:980px;border-radius:12px"><source src="video/scene2.mp4" type="video/mp4"></video>
+    <figcaption><b>Video 1 (46 s): the problem and the idea.</b> An excerpt from our team's project video. It shows why students end up buying tools they use once, and how a shared kit replaces them. I narrated this scene and built the animation in code, so every number on screen comes from our reports.</figcaption>
+  </figure>
+  <div class="toc" style="margin-top:24px"><a href="#why">Why</a><a href="#what">What</a><a href="#how">How</a><a href="#iteration">Iterations</a><a href="#prototype">Try the prototype</a><a href="#system">System and plan</a><a href="#my-part">My contribution</a></div>
+</div></header>
+
+<!-- ================= WHY / WHAT ================= -->
+<section class="band"><div class="wrap two">
+  <div id="why">
+    <div class="kicker">Why · the problem</div>
+    <h2>Tools bought for one job, then thrown away</h2>
+    <ul class="tight" style="margin-top:14px">
+      <li>UBC Okanagan aims to cut waste per person by 50% by 2030.</li>
+      <li>Students buy full tool sets to build one desk or finish one course project, then leave them behind when they move out.</li>
+      <li>That wastes money and material, and students who can't afford tools go without.</li>
+    </ul>
+    <p style="margin-top:14px"><b>Design goal:</b> give every student access to the right tools for a short job, at no cost, with less material entering the waste stream.</p>
+  </div>
+  <div id="what">
+    <div class="kicker">What · the solution</div>
+    <h2>A lending network for ready-made kits</h2>
+    <ul class="tight" style="margin-top:14px">
+      <li><b>Reserve</b> a kit (for example furniture assembly or small repair) on a website with campus login.</li>
+      <li><b>Pick up</b> from a storage unit near residence or class; <b>return within 3 days</b>.</li>
+      <li><b>Staff inspect</b> each return against a fixed slot layout, so a missing tool is seen at a glance.</li>
+      <li><b>A credit score</b> (start at 80/100, +2 on time, −5 late) auto-approves reliable borrowers.</li>
+      <li>Chosen from <b>26 ideas</b>; graduate tool donations are kept as a second source of kits.</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- ================= HOW ================= -->
+<section id="how" class="band" style="padding-top:0"><div class="wrap">
+  <div class="kicker">How · our process</div>
+  <h2>From 26 ideas to a tested prototype</h2>
+  <ol class="steps">
+    <li><b>1 Explore</b><span>Stakeholders, user needs, design specs</span></li>
+    <li><b>2 Ideate</b><span>C-Sketch and SCAMPER, 26 ideas</span></li>
+    <li><b>3 Select</b><span>Weighted decision matrix</span></li>
+    <li><b>4 Prototype</b><span>3 rounds, each one tested</span></li>
+    <li><b>5 Plan</b><span>Rollout schedule, system map, LCA</span></li>
+  </ol>
+  <div class="two" style="margin-top:28px;align-items:center">
+    <figure class="media"><img src="img/matrix.jpg" alt="Weighted decision matrix table from Report 3 comparing candidate solutions against weighted criteria" loading="lazy">
+      <figcaption><b>Figure 1. Weighted decision matrix (Report 3).</b> Our four strongest concepts scored on ease of use (30%), safety (25%), privacy (20%), cost (15%) and admin burden (10%). The kit network (S5) won with 7.95/10, just ahead of donation and refurbishment (S6, 7.90), so we kept S6 as a source of tools.</figcaption></figure>
+    <figure><video controls preload="metadata" playsinline poster="video/scene3.jpg" style="width:100%;border-radius:10px"><source src="video/scene3.mp4" type="video/mp4"></video>
+      <figcaption><b>Video 2 (24 s): how we decided.</b> The same decision matrix, animated for our project video so a non-engineer can follow why S5 won.</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ================= ITERATION ================= -->
+<section id="iteration" class="band" style="background:#EBE4D5"><div class="wrap">
+  <div class="kicker">Iteration · concept to prototype</div>
+  <h2>Each prototype fixed the weakest point of the last one</h2>
+  <div class="iter">
+    <figure><img src="img/sketch.jpg" alt="Hand-drawn concept sketch: reserve a kit, pick it up near residence or class, use it with a checklist, return it" loading="lazy">
+      <figcaption><b>Concept · C-Sketch</b>Four steps: reserve, pick up near residence or class, use with a checklist, return.<span class="lesson">Became the winning concept.</span></figcaption></figure>
+    <figure><img src="img/p1.jpg" alt="Prototype 1: cardboard box of loose hand tools with a handwritten paper log sheet" loading="lazy">
+      <figcaption><b>P1 · Box and paper log</b>Loose tools and a handwritten sign-out sheet.<span class="lesson">Test: staff re-typed every loan into Excel, and tools were hard to find.</span></figcaption></figure>
+    <figure><img src="img/p2.jpg" alt="Prototype 2: the same box with cardboard dividers holding each tool in a fixed slot" loading="lazy">
+      <figcaption><b>P2 · Fixed slots and a website</b>Dividers give each tool a place; requests move online.<span class="lesson">Test: returns checked at a glance, but small parts still got mixed.</span></figcaption></figure>
+    <figure><img src="img/p3.jpg" alt="Prototype 3: three-tier cardboard storage unit with pull-out bins" loading="lazy">
+      <figcaption><b>P3 · Three-tier unit</b>Pull-out bins for small parts; the website auto-approves trusted borrowers.<span class="lesson">Final prototype.</span></figcaption></figure>
+  </div>
+  <figure class="two" style="margin-top:28px;align-items:center">
+    <img src="img/testing.jpg" alt="Team member taking a screwdriver out of the prototype kit box while a laptop shows the booking website" loading="lazy" style="border-radius:12px;max-height:420px;object-fit:cover;width:100%">
+    <figcaption style="font-size:15px"><b>Figure 2. Testing the kit and website together.</b> We tested each round as a real borrower would: book on the laptop, take a tool out, put it back, and see whether staff could spot a missing item. What we saw in these tests, not our opinions, decided each change.</figcaption>
+  </figure>
+</div></section>
+
+<!-- ================= INTERACTIVE PROTOTYPE ================= -->
+<section id="prototype" class="band"><div class="wrap">
+  <div class="kicker">Try it · interactive prototype</div>
+  <h2>The booking website, live on this page</h2>
+  <p class="lead">This is our working web prototype (version 3). Click around: reserve a kit, approve a request as staff, and record a return inspection. It runs in your browser with sample data; nothing is sent anywhere.</p>
+  <div class="frame" style="margin-top:18px">
+    <div class="bar"><span>Campus Tool Library · prototype v3</span><a href="prototype/index.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+    <iframe src="prototype/index.html" title="Interactive Toolshare booking website prototype" loading="lazy"></iframe>
+  </div>
+  <p style="font-size:14px;color:var(--muted)"><b>Interactive 1.</b> Shows the full borrowing loop (request → approval → pickup → return → inspection) and the credit score that rewards on-time returns. It matters because the service only works if students trust it and staff can run it with little paperwork.</p>
+  <figure style="margin-top:28px">
+    <video controls preload="metadata" playsinline poster="video/scene5.jpg" style="width:100%;max-width:980px;border-radius:12px"><source src="video/scene5.mp4" type="video/mp4"></video>
+    <figcaption><b>Video 3 (61 s): guided tour of the prototype.</b> A narrated walkthrough from our project video, for readers who prefer to watch rather than click.</figcaption>
+  </figure>
+</div></section>
+
+<!-- ================= SYSTEM & PLAN ================= -->
+<section id="system" class="band dark"><div class="wrap">
+  <div class="kicker" style="color:var(--peach)">Beyond the prototype · system and rollout</div>
+  <h2>Thinking about Toolshare as a whole system</h2>
+  <div class="two" style="margin-top:24px">
+    <figure class="media"><img src="img/boundary.jpg" alt="System boundary diagram: tools and storage, booking and records, people, and upkeep inside the boundary; funding and the facilities department outside" loading="lazy">
+      <figcaption><b>Figure 3. System boundary.</b> What Toolshare controls (tools, booking, people, upkeep) versus what only influences it (funding, facilities, personal tool purchases). It fixed the scope of our analysis to one campus for a one-year pilot.</figcaption></figure>
+    <figure class="media"><img src="img/cld.jpg" alt="Causal loop diagram with kit checkouts, available kits, waiting time, satisfaction, repairs and funding connected by positive and negative links" loading="lazy">
+      <figcaption><b>Figure 4. Causal loop diagram.</b> 3 reinforcing and 7 balancing loops. It explains why the credit score works (late returns → penalties → fewer late returns) and exposed a risk we had missed: more checkouts also mean more wear and more inspection work, which can slow the service down.</figcaption></figure>
+  </div>
+  <figure class="media" style="margin-top:28px">
+    <img src="img/gantt.jpg" alt="Implementation Gantt chart from February 2027 to April 2028, critical tasks in red" loading="lazy">
+    <figcaption><b>Figure 5. Implementation plan, 59 weeks.</b> Red bars are the critical path found with CPM. Funding and hiring, and the privacy impact assessment, must both finish before the real platform can be built; a one-term pilot then leads to a go/no-go decision before campus-wide rollout.</figcaption>
+  </figure>
+</div></section>
+
+<!-- ================= MY CONTRIBUTION ================= -->
+<section id="my-part" class="band"><div class="wrap">
+  <div class="kicker">How · my contribution</div>
+  <h2>What I did on the team</h2>
+  <div class="contrib">
+    <article class="item card">
+      <figure class="media"><img src="img/gantt.jpg" alt="Gantt chart detail" loading="lazy"><figcaption>Rollout schedule I built for Report 5.</figcaption></figure>
+      <div><div class="what">Project management</div><h3>Keeping four people on one plan</h3>
+        <ul class="tight"><li>Led the team: set meeting agendas, split the work for each report and tracked deadlines.</li>
+        <li>Built the 59-week implementation schedule and ran the critical path analysis.</li></ul></div>
+    </article>
+    <article class="item card">
+      <figure class="media"><img src="img/cld.jpg" alt="Causal loop diagram detail" loading="lazy"><figcaption>System boundary and causal loop diagram, drawn in draw.io.</figcaption></figure>
+      <div><div class="what">System analysis</div><h3>Mapping the feedback loops</h3>
+        <ul class="tight"><li>Drew the system boundary and the causal loop diagram (18 factors and 10 feedback loops, each checked for its sign).</li>
+        <li>Used it to explain our design choices, like the credit score and the inspection step.</li></ul></div>
+    </article>
+    <article class="item card">
+      <figure class="media"><img src="video/scene3.jpg" alt="Frame from the animated decision matrix" loading="lazy"><figcaption>Frame from the decision-matrix animation.</figcaption></figure>
+      <div><div class="what">Communication</div><h3>Code-built animation for our video</h3>
+        <ul class="tight"><li>Narrated Scene 2 and built the animated scenes in HTML/JS and Python, timed word by word to our voice recordings.</li>
+        <li>Turned report tables into visuals a non-engineer can follow in 20 seconds.</li></ul></div>
+    </article>
+  </div>
+  <div class="note"><b>Challenge and fix.</b> Our video had a hard 4 to 5 minute limit, and the first script left a 25-second gap between two scenes. We re-timed every scene against the recordings, and I rebuilt the animations to match the final audio.</div>
+  <div class="note"><b>Skills I gained:</b> critical path scheduling, causal loop modelling, rapid cardboard prototyping, user testing, and explaining technical results to a general audience.</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Jiang Wu · APSC 169, UBC Okanagan, Fall 2026 · All images and videos are our team's own sketches, prototype photos, report figures and project video. <a href="reflection.html">Next: Reflection →</a></div></footer>
+</body>
+</html>
