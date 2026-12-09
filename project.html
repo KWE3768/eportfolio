@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolshare Project · Jiang Wu</title>
+<meta name="description" content="Jiang Wu's APSC 169 project entry: Toolshare, a campus tool-kit lending network at UBC Okanagan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="name" href="index.html">Jiang Wu</a><a class="p" href="index.html">About Me</a><a class="p" href="project.html" aria-current="page">Toolshare Project</a><a class="p" href="reflection.html">Reflection</a></div></nav>
+
+<!-- ================= OVERVIEW ================= -->
+<header class="band dark"><div class="wrap">
+  <div class="kicker" style="color:var(--peach)">Project entry · APSC 169 Sustainable Engineering Design</div>
+  <h1 style="font-size:clamp(38px,6vw,64px);font-weight:800">Toolshare: borrow a tool kit, don't buy one</h1>
+  <p class="lead" style="color:#DCE7F3;margin-top:14px">A campus lending network for shared hand-tool kits, designed by our team of four. This page follows the project through the parts I worked on: choosing the concept, building and testing the prototypes, analysing risk, and planning the rollout.</p>
+  <dl class="facts">
+    <div><dt>Course</dt><dd>APSC 169, UBC Okanagan</dd></div>
+    <div><dt>Timeline</dt><dd>Sep to Dec 2026</dd></div>
+    <div><dt>Team</dt><dd>Max He, Jiang Wu, Jiuya Ma, Peter Xing (L2E Team 8)</dd></div>
+    <div><dt>Result</dt><dd>3 tested prototypes and an implementation plan</dd></div>
+    <div><dt>Tools I used</dt><dd>HTML, CSS, JavaScript, Excel, draw.io</dd></div>
+  </dl>
+  <figure>
+    <a href="#prototype"><img src="img/prototype.jpg" alt="Home screen of the Toolshare lending website: sidebar menu and a banner inviting students to explore the kits" style="width:100%;max-width:980px;border-radius:12px;border:1px solid rgba(255,255,255,.25)"></a>
+    <figcaption><b>Figure 1. The Toolshare lending website I built (prototype 3).</b> Students find and request a kit and track their loans; staff approve requests and record returns. You can try it below.</figcaption>
+  </figure>
+</div></header>
+
+<div class="band" style="padding-bottom:0"><div class="wrap">
+
+<!-- ================= MY CONTRIBUTIONS AT A GLANCE ================= -->
+<section aria-labelledby="glance-h">
+  <div class="kicker">My contributions at a glance</div>
+  <h2 id="glance-h">Four things I worked on</h2>
+  <div class="glance">
+    <a href="#select"><div class="n">01</div><h3>Concept selection</h3><p>Screened six concepts against hard requirements, ranked them, and set up the weighted decision matrix.</p></a>
+    <a href="#iteration"><div class="n">02</div><h3>Prototype design</h3><p>Built the lending website for prototypes 2 and 3, and worked on the physical kit with Max He.</p></a>
+    <a href="#risk"><div class="n">03</div><h3>Risk and system analysis</h3><p>Worked on the risk table, risk matrix and mitigations, and on the causal loop diagram.</p></a>
+    <a href="#plan"><div class="n">04</div><h3>Project planning</h3><p>Worked on the implementation schedule and critical path, and edited and finalized Reports 4 and 5.</p></a>
+  </div>
+</section>
+
+<!-- ================= PROBLEM / SOLUTION ================= -->
+<section class="sec" style="margin-top:40px">
+  <div class="two">
+    <div>
+      <div class="kicker">The problem</div>
+      <h2>Tools bought for one job, then thrown away</h2>
+      <p>Students buy hand tools to build furniture or make small repairs, rarely use them again, and often discard them when they move out. UBC Okanagan targets zero waste by 2030, and usable metal hand tools are part of what ends up in landfill.</p>
+    </div>
+    <div>
+      <div class="kicker">Our solution</div>
+      <h2>Shared kits, tracked online</h2>
+      <p>Students reserve a ready-made kit on a website, collect it, and return it within 3 days. Each tool has a fixed slot so missing items are easy to spot, and a credit score lets reliable borrowers be approved automatically. Donated graduate tools help restock the kits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 CONCEPT SELECTION ================= -->
+<section class="sec" id="select">
+  <div class="kicker">01 · Concept selection (Report 3)</div>
+  <h2>Choosing which idea to build</h2>
+  <p class="lead">From 26 sketched ideas we formed six concepts. Three methods narrowed them down, each doing a different job: <b>screening</b> removes any concept that breaks a must-have requirement, <b>ranking</b> gives a quick side-by-side comparison, and the <b>weighted decision matrix</b> turns our priorities into scores.</p>
+  <div class="two" style="margin-top:22px;align-items:start">
+    <div>
+      <div class="scroll"><table class="t" aria-label="Criterion-based ranking of six concepts">
+        <thead><tr><th>Criterion</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th></tr></thead>
+        <tbody>
+          <tr><td>Safety</td><td>0</td><td>−</td><td>+</td><td>+</td><td>0</td><td>+</td></tr>
+          <tr><td>Cost</td><td>−</td><td>+</td><td>−</td><td>−</td><td>0</td><td>0</td></tr>
+          <tr><td>Ease of use</td><td>+</td><td>0</td><td>+</td><td>0</td><td>+</td><td>0</td></tr>
+          <tr><td>Admin burden</td><td>+</td><td>−</td><td>−</td><td>−</td><td>0</td><td>−</td></tr>
+          <tr><td>Privacy</td><td>−</td><td>−</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr class="win"><td>Total</td><td>0</td><td>−2</td><td>0</td><td>−1</td><td>+1</td><td>0</td></tr>
+        </tbody></table></div>
+      <p class="cap"><b>Table 1. Criterion-based ranking.</b> All six concepts passed screening, so this ranking did the first cut: the two weakest (S2 peer sharing, S4 mobile service) were dropped and four moved on to scoring.</p>
+    </div>
+    <figure class="media"><img src="img/matrix.jpg" alt="Weighted decision matrix comparing four concepts on safety, cost, ease of use, administrative burden and privacy" loading="lazy">
+      <figcaption><b>Figure 2. Weighted decision matrix.</b> The kit network (S5) came first, but only just ahead of the donation library (S6). Because a small change in weights could flip the result, we combined the two: S5 became the service and S6's donated tools its supply.</figcaption></figure>
+  </div>
+  <div class="mine"><span class="tagl">My part</span>
+    <p style="margin:0">I wrote the solutions table and the screening against hard requirements, did most of the criterion-based ranking, and set up the weighted decision matrix with its justification.</p></div>
+</section>
+
+<!-- ================= 02 PROTOTYPE ITERATION (main) ================= -->
+<section class="sec" id="iteration">
+  <div class="kicker">02 · Prototype design and testing (Report 4)</div>
+  <h2>Three rounds, each fixing what the last one got wrong</h2>
+  <p class="lead">We built the physical kit and the lending records side by side. After each round we tested it the way a borrower and a staff member would, and the problems we found decided the next change.</p>
+
+  <div class="round">
+    <div class="pics">
+      <img src="img/sketch.jpg" alt="Hand-drawn concept sketch: reserve a kit, pick it up near residence or class, use it with a checklist, return it" loading="lazy">
+      <img src="img/p1.jpg" alt="Prototype 1: cardboard box of loose hand tools with a handwritten log sheet" loading="lazy">
+    </div>
+    <div>
+      <div class="rn">ROUND 1 · FROM SKETCH TO P1</div>
+      <h3>Box, paper log and Excel</h3>
+      <dl>
+        <dt>What we built</dt><dd>The concept sketch (left) turned into the cheapest possible test: loose tools in a cardboard box, a handwritten sign-out log, and an Excel sheet for staff.</dd>
+        <dt>Why</dt><dd>To check whether staff could trace every loan before spending effort on anything better.</dd>
+        <dt>What testing showed</dt><dd>Tools could leave without being recorded, loose tools covered each other, and every loan was written down twice. The Excel log also could not quickly show overdue loans or available kits.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="round">
+    <div class="pics">
+      <img src="img/p2.jpg" alt="Prototype 2: the same box fitted with cardboard dividers, one slot per tool" loading="lazy">
+      <img class="top" src="img/web_p2.jpg" alt="First version of the lending website: home page with the borrowing steps" loading="lazy">
+    </div>
+    <div>
+      <div class="rn">ROUND 2 · P2</div>
+      <h3>Fixed slots and a first website</h3>
+      <dl>
+        <dt>What changed</dt><dd>Cardboard dividers give each tool its own slot. A website replaces the paper log: students request online, and staff approve, check out and record the return in one place.</dd>
+        <dt>Why</dt><dd>Fixed slots solve "tools hide each other"; one online record removes double entry and unrecorded loans.</dd>
+        <dt>What testing showed</dt><dd>Returns were easier to check. But small parts still shared one compartment and had to be sorted by hand, and staff still approved every request manually.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="round">
+    <div class="pics">
+      <img src="img/p3.jpg" alt="Prototype 3: three-tier cardboard organizer with two pull-out bins for small parts" loading="lazy">
+      <img class="top" src="img/web_p3.jpg" alt="Prototype 3 website: My borrowings page showing the borrower's credit score" loading="lazy">
+    </div>
+    <div>
+      <div class="rn">ROUND 3 · P3</div>
+      <h3>Organizer with bins, and automatic approval</h3>
+      <dl>
+        <dt>What changed</dt><dd>A three-tier organizer with pull-out bins gives small parts their own place. The website now approves eligible borrowers automatically (within their credit limit, no overdue loans) and adds kit availability, renewals, damage reports and task-based kit suggestions.</dd>
+        <dt>Why</dt><dd>To remove the two problems left from P2: hand-sorting small parts and a manual approval for every request.</dd>
+        <dt>What testing showed</dt><dd>A demo borrower in good standing was approved and assigned a kit copy without staff action, removing one manual step. A planned timing comparison of the storage layouts was not completed.</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="cap"><b>Figure 3.</b> Each round pairs the physical prototype (left) with its record system (right). Photos and screenshots are from our Report 4.</p>
+
+  <div id="prototype" style="margin-top:30px">
+    <h3>Try the website (prototype 3)</h3>
+    <p>Request a kit as a student, then switch to staff view to approve it and record the return. It runs in your browser on sample data; nothing is sent anywhere.</p>
+    <div class="frame">
+      <div class="bar"><span>Interactive 1. Toolshare lending website</span><a href="prototype/index.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+      <iframe src="prototype/index.html" title="Interactive Toolshare lending website prototype" loading="lazy"></iframe>
+      <a class="mob" href="prototype/index.html" target="_blank" rel="noopener"><img src="img/prototype.jpg" alt="Toolshare website prototype home screen"><span>Open the interactive prototype ↗</span></a>
+    </div>
+  </div>
+
+  <div class="mine"><span class="tagl">My part</span>
+    <ul>
+      <li>I planned, designed and built the lending website for P2 and P3: the borrowing flow, the interface, and features such as credit-based approval, the staff dashboard and tool status tracking. I used AI coding tools to help write the code.</li>
+      <li>I worked on the physical prototypes together with Max He.</li>
+      <li>Watching the website grow from a simple idea into a complete, clickable flow is the part of this project I am most proud of. Each test showed me something it still could not do, and I went back and rebuilt it.</li>
+    </ul></div>
+</section>
+
+<!-- ================= 03 RISK AND SYSTEM ANALYSIS ================= -->
+<section class="sec" id="risk">
+  <div class="kicker">03 · Risk and system analysis (Reports 4 and 5)</div>
+  <h2>Looking for what could go wrong</h2>
+  <p class="lead">A prototype that works in testing can still fail on campus. The risk matrix ranks problems by how likely and how serious they are; the causal loop diagram shows how parts of the service push on each other over time.</p>
+  <div class="two" style="margin-top:22px;align-items:center">
+    <figure class="media"><img src="img/risk_matrix.jpg" alt="Risk plot from Report 4: fifteen risks R1 to R15 placed by likelihood and impact on a green, yellow, orange and red grid" loading="lazy">
+      <figcaption><b>Figure 4. Likelihood–impact matrix (Report 4).</b> Each risk is scored likelihood × impact; green is low, yellow medium, orange high and red extreme.</figcaption></figure>
+    <div>
+      <p>The highest risks were not about the cardboard: limited resources to launch (R8), website errors or double booking (R4), and too little staff time for maintenance (R7). Each got a mitigation, such as regular testing of approvals and assigned inspection duties. External risks like network outages are covered by backup records and manual checkout.</p>
+    </div>
+  </div>
+  <figure class="media" style="margin-top:26px;max-width:980px">
+    <img src="img/cld.jpg" alt="Causal loop diagram linking kit checkouts, available kits, waiting time, satisfaction, repairs and funding" loading="lazy">
+    <figcaption><b>Figure 5. Causal loop diagram (Report 5).</b> It explains why credit penalties keep returns on time, and shows a limit we had not seen before: more checkouts also mean more wear and more inspection work, which can slow the service down if it grows too fast.</figcaption>
+  </figure>
+  <div class="mine"><span class="tagl">My part</span>
+    <p style="margin:0">I worked on the risk categorization table, the likelihood–impact matrix and the mitigation measures, and finalized Report 4. I also worked on the causal loop diagram.</p></div>
+</section>
+
+<!-- ================= 04 PROJECT PLANNING ================= -->
+<section class="sec" id="plan">
+  <div class="kicker">04 · Project planning (Report 5)</div>
+  <h2>Planning the rollout</h2>
+  <p class="lead">The implementation schedule shows what has to happen, in what order, before Toolshare can open. Critical path analysis finds the tasks that would delay the launch if they slipped.</p>
+  <figure class="media" style="margin-top:22px;max-width:980px">
+    <img src="img/gantt.jpg" alt="GanttProject chart of the implementation activities from January to October 2027 in five phases" loading="lazy">
+    <figcaption><b>Figure 6. Implementation schedule (Report 5).</b> Five phases from approval to a pilot and launch in 2027. Most activities turned out to be critical, so the plan has very little slack while the physical kits and the website are built in parallel.</figcaption>
+  </figure>
+  <div class="mine"><span class="tagl">My part</span>
+    <p style="margin:0">I worked on the implementation schedule and the critical path analysis, and wrote and formatted the final sections of Report 5.</p></div>
+</section>
+
+<!-- ================= TAKEAWAYS ================= -->
+<section class="sec" style="padding-bottom:clamp(36px,5vw,64px)">
+  <div class="kicker">Looking back</div>
+  <div class="boxes" style="margin-top:12px">
+    <div class="b"><h3>My biggest challenge</h3><p>Turning "share tools" into something that would actually work. Lending a tool is simple; damaged tools, late returns, who is responsible, and staff workload are not. What helped was splitting the problem into smaller pieces and letting each test tell me which piece to fix next.</p></div>
+    <div class="b"><h3>What I take away</h3><p>Screening shapes what you prototype, testing shapes what you change, and risk shapes what you plan for. I also learned that explaining a design clearly takes as much care as building it. More in my <a href="reflection.html">reflection</a>.</p></div>
+  </div>
+</section>
+
+</div></div>
+
+<footer class="band"><div class="wrap">Jiang Wu · APSC 169, UBC Okanagan, Fall 2026 · All images are our team's own sketches, prototype photos, website screenshots and report figures. AI tools helped me code the website prototype and edit the English on this page.</div></footer>
+</body>
+</html>
